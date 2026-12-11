@@ -1,4 +1,4 @@
 {
   "build": { "builder": "DOCKERFILE", "dockerfilePath": "Dockerfile" },
-  "deploy": { "startCommand": "bun /app/server.ts", "healthcheckPath": "/api/books" }
+  "deploy": { "startCommand": "bun /app/server.ts", "healthcheckPath": "/art/panorama" }
 }
