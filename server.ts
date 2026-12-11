@@ -41,7 +41,8 @@ Bun.serve({port:Number(process.env.PORT||3000),maxRequestBodySize:210*1024*1024,
  if(req.method!=="GET"&&req.method!=="HEAD")return new Response(null,{status:405});
  if(path==="/")return new Response(html,{headers:{"Content-Type":"text/html; charset=utf-8"}});
  if(path==="/api/books")return json(db.query("SELECT * FROM books ORDER BY rowid DESC").all());
- const match=path.match(/^\/art\/(feature|hero|mobile|side|[0-8])$/);
+ if (/^\/ui\/(app\.js|style\.css|Noto(SansArabic-Regular|NaskhArabic-Bold)\.woff)$/.test(path))return new Response(Bun.file(import.meta.dir+path));
+ const match=path.match(/^\/art\/(feature|hero|mobile|side|panorama|plate[0-3]|[0-8])$/);
  if(match)return new Response(art(match[1]),{headers:{"Content-Type":"image/webp","Cache-Control":"public,max-age=86400"}});
  if(/^\/media\/[a-f0-9-]{36}\/(cover\.(jpg|png|webp)|audio\.(mp3|m4a|ogg|wav))$/.test(path)){
   const file=Bun.file(root+path.slice(6));
